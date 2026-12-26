@@ -1,0 +1,61 @@
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.8 Lora,serif;color:#4a2347;background:linear-gradient(160deg,#ffe3ee,#eadcff,#fff5fa,#f3d4f5);background-size:300% 300%;animation:bg 18s ease infinite alternate;overflow-x:hidden}
+@keyframes bg{to{background-position:100% 100%}}
+h1,h2,.sign,.name{font-family:'Great Vibes',cursive;font-weight:400;color:#b02a68;line-height:1.2}
+h1{font-size:clamp(2.8rem,9vw,6rem);text-shadow:0 0 30px #fff}
+h2{font-size:clamp(2.4rem,7vw,3.8rem);margin-bottom:1.5rem}
+section,.welcome{position:relative;max-width:760px;margin:auto;padding:5rem 1.25rem;text-align:center}
+.welcome,.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5rem}
+p+p{margin-top:1rem}
+.btn{font:600 1rem Lora,serif;color:#fff;background:linear-gradient(90deg,#d63f7c,#8e62cf);border:0;border-radius:99px;padding:.9rem 1.8rem;cursor:pointer;box-shadow:0 8px 25px #d63f7c66;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+button:focus-visible{outline:3px solid #6b35b5;outline-offset:3px}
+.pulse{animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 40px #d63f7c}}
+.glow{position:fixed;z-index:-1;width:70vmax;height:70vmax;right:-30vmax;top:10vh;border-radius:50%;background:radial-gradient(#fff 0,#ffb6d577 40%,transparent 70%)}
+.hearts,.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.confetti,.local{position:absolute}
+.hearts span{position:absolute;bottom:-30px;color:var(--c);opacity:.6;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg)}}
+.confetti span{position:absolute;top:-20px;width:8px;height:14px;background:var(--c);opacity:0;animation:fall linear 2}
+.hero:last-child .confetti span{animation-play-state:paused}.hero.party .confetti span{animation-play-state:running}
+@keyframes fall{0%{opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.3}}
+.cake{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 25px #ff9fc8)}
+.candles{display:flex;gap:28px}.candles i{width:8px;height:34px;background:repeating-linear-gradient(45deg,#fff 0 4px,#a98be8 4px 8px);position:relative;margin-top:22px}
+.candles i::before{content:'';position:absolute;top:-20px;left:-3px;width:14px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffb52e;box-shadow:0 0 18px #ffc857;animation:flame .5s infinite alternate}
+@keyframes flame{to{transform:scale(.8,1.1)}}
+.tier{border-radius:14px 14px 4px 4px;height:60px;background:radial-gradient(circle at 12px 0,#fff 13px,transparent 14px) 0 0/28px 100% repeat-x,#ee7fab}
+.top{width:140px}.base{width:220px;background-color:#a98be8}.plate{width:260px;height:10px;border-radius:9px;background:#fff}
+.envelope-wrap{position:relative;display:grid;justify-items:center;gap:2rem;padding-top:4rem}
+.envelope{position:relative;width:min(320px,85vw);height:200px;border:0;border-radius:10px;background:linear-gradient(32deg,#f48fb8 49%,transparent 50%),linear-gradient(-32deg,#f7a6c6 49%,#d9679a 50%);box-shadow:0 20px 45px #b02a6844;cursor:pointer;perspective:600px}
+.name{position:absolute;bottom:14px;left:0;right:0;font-size:2.4rem;color:#4a1038}
+.seal{position:absolute;z-index:3;left:calc(50% - 28px);top:72px;width:56px;height:56px;border-radius:50%;background:#a3154f;color:#ffd5e5;display:grid;place-items:center;font-size:1.6rem;box-shadow:inset 0 0 0 5px #8a0f42}
+.flap{position:absolute;inset:0 0 auto;height:110px;background:#ee8db5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top}
+.peek{position:absolute;left:20px;right:20px;top:30px;height:120px;background:#fffaf2;border-radius:6px}
+.paper{text-align:left;background:#fffaf3;padding:clamp(1.5rem,6vw,3.5rem);border-radius:6px;box-shadow:0 0 50px #ff9fc899,0 20px 40px #4a234722;transform-origin:top;white-space:pre-line}
+.paper::before,.paper::after{content:'♥ ♥ ♥';display:block;text-align:center;color:#e8558a}
+.paper p{margin:1.2rem 0}.paper p:first-child{font-size:1.4rem}
+.sign{font-size:2.4rem;margin-top:1.5rem}.paper .sign{text-align:right}
+.grid,.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.photo{background:#fff;border:0;border-radius:6px;padding:8px 8px 12px;box-shadow:0 0 24px #e8558a66;cursor:pointer;color:#8a2a62;font:italic .9rem/1.5 Lora,serif}
+.photo img{aspect-ratio:4/5;display:block;margin-bottom:8px}
+.photo:last-child{grid-column:1/-1;width:min(100%,360px);justify-self:center}
+.photo:last-child img{aspect-ratio:941/1672}
+.nav{display:flex;gap:.5rem}.nav .btn{padding:.6rem 1.1rem}
+img{width:100%;height:100%;object-fit:cover}
+.lightbox{position:fixed;inset:0;z-index:10;background:#2b0f2eee;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem}
+.lightbox img{height:auto;width:auto;max-width:100%;max-height:68vh;object-fit:contain}
+.wishes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.wishes>div{background:#ffffff80;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:40px 8px;padding:1.5rem}
+h3{color:#6b35b5;font-size:1.1rem}
+.music{position:fixed;right:16px;bottom:16px;z-index:8;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#d63f7c;color:#fff;font-size:1.3rem;cursor:pointer}
+.music.on{animation:pulse 1.2s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.hearts,.confetti{display:none}}
+.btn.no{background:#8a6f93;transition:left .25s,top .25s}
+.btn.no.away{position:fixed;z-index:9}
+.sparkle{font-size:3.5rem}
+.balloons{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0}
+.balloons>div{min-height:120px;display:grid;place-items:center;color:#b02a68;font-weight:600}
+.balloon{width:62px;height:80px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 30% 30%,#fff,hsl(var(--h) 75% 68%) 40%);position:relative;animation:bob 2s ease-in-out infinite alternate}
+.balloon::after{content:'';position:absolute;top:100%;left:50%;height:30px;border-left:1px solid #8a2a62}
+@keyframes bob{to{translate:0 -10px}}
