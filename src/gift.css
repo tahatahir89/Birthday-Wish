@@ -1,0 +1,13 @@
+.velvet{position:fixed;inset:0;z-index:20;overflow:hidden;background:radial-gradient(circle,#a1102f 0,#63051c 55%,#26000a 100%);color:#ffe6c7;animation:fadein 1s}
+@keyframes fadein{from{opacity:0}}
+.slide{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:86vw;max-height:70vh;visibility:hidden;border:6px solid #f4d79b;border-radius:12px;box-shadow:0 0 60px #ff5a7a99}
+.box{position:absolute;left:calc(50% - 80px);top:calc(50% - 60px);width:160px}
+.lid{height:40px;margin:0 -10px;border-radius:6px;background:#f4d79b;text-align:center;font-size:3rem;line-height:0}
+.body{height:120px;background:linear-gradient(90deg,#c4123a 42%,#f4d79b 42% 58%,#c4123a 58%);box-shadow:0 20px 40px #0008}
+.burst{position:absolute;left:calc(50% - 40px);top:calc(50% - 40px);width:80px;height:80px;border-radius:50%;opacity:0;background:radial-gradient(#fff,#ffd27a 40%,transparent 70%)}
+.petal{position:absolute;top:-40px!important;width:22px;height:28px;border-radius:80% 10% 70% 30%;background:radial-gradient(circle at 30% 30%,#ff5c73,#c20f2f 55%,#6d0017);animation:petal linear infinite;z-index:2;pointer-events:none}
+@keyframes petal{0%{translate:0 0;transform:rotate3d(1,1,0,0)}50%{translate:40px 55vh}100%{translate:-20px 115vh;transform:rotate3d(1,1,1,720deg)}}
+.spark{position:absolute;color:#ffe9a8;text-shadow:0 0 12px #ffd27a;animation:twinkle ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.4}}
+.gift-end{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.gift-end p{width:100%;text-align:center}

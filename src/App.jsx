@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { message, letter, photos, wishes } from './content.js'
+import Gift from './Gift.jsx'
 import { Questions, Balloons } from './Games.jsx'
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } }
@@ -110,6 +111,8 @@ export default function App() {
     if (memory.getAttribute('src') !== src) memory.src = src
     memory.play().catch((err) => { if (err.name !== 'AbortError') main.play() })
   }
+  const pauseForGift = () => { audio.current.pause(); memoryAudio.current.pause() }
+  const closeGift = () => { if (playing) audio.current.play().catch(() => {}); window.scrollTo(0, 0) }
   const { scrollYProgress } = useScroll()
   const drift = useTransform(scrollYProgress, [0, 1], [0, -200])
 
@@ -118,8 +121,8 @@ export default function App() {
 
   return (
     <>
-      <audio ref={audio} src="/music.mp3" loop />
-      <audio ref={memoryAudio} loop />
+      <audio ref={audio} src="/music.mp3" preload="auto" loop />
+      <audio ref={memoryAudio} preload="none" loop />
       <motion.div className="glow" style={{ y: drift }} />
       <AnimatePresence mode="wait">
         {!started ? (
@@ -149,6 +152,7 @@ export default function App() {
             <Letter />
             <Gallery onViewing={switchTrack} />
             <Balloons />
+            <Gift onOpen={pauseForGift} onClose={closeGift} />
             <section>
               <h2>My prayers for you</h2>
               <div className="wishes">{wishes.map(([t, w]) =>
